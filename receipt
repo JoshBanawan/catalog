@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+
+class ReceiptScreen extends StatefulWidget {
+  final double subtotal;
+  final double deliveryFee;
+  final double vat;
+  final double total;
+  final double hammerQty;
+  final double boltQty;
+  final double screwQty;
+  final double tapeQty;
+
+  const ReceiptScreen({
+    super.key,
+    required this.subtotal,
+    required this.deliveryFee,
+    required this.vat,
+    required this.total,
+    required this.hammerQty,
+    required this.boltQty,
+    required this.screwQty,
+    required this.tapeQty,
+  });
+
+  @override
+  State<ReceiptScreen> createState() => _ReceiptScreenState();
+}
+
+class _ReceiptScreenState extends State<ReceiptScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: const Text(
+          '🧾  Order Receipt',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Order Placed',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (widget.hammerQty > 0)
+                      Row(
+                        children: [
+                          const Text('🔨', style: TextStyle(fontSize: 22)),
+                          const SizedBox(width: 12),
+                          const Text('Hammer'),
+                          const SizedBox(width: 8),
+                          Text(
+                            'x ${widget.hammerQty.toInt()} = ₱${(widget.hammerQty * 250).toStringAsFixed(2)}',
+                          ),
+                        ],
+                      ),
+                    const SizedBox(height: 8),
+                    if (widget.boltQty > 0)
+                      Row(
+                        children: [
+                          const Text('🔩', style: TextStyle(fontSize: 22)),
+                          const SizedBox(width: 12),
+                          const Text('Bolt Set'),
+                          const SizedBox(width: 8),
+                          Text(
+                            'x ${widget.boltQty.toInt()} = ₱${(widget.boltQty * 80).toStringAsFixed(2)}',
+                          ),
+                        ],
+                      ),
+                    const SizedBox(height: 8),
+                    if (widget.screwQty > 0)
+                      Row(
+                        children: [
+                          const Text('🪛', style: TextStyle(fontSize: 22)),
+                          const SizedBox(width: 12),
+                          const Text('Screwdriver'),
+                          const SizedBox(width: 8),
+                          Text(
+                            'x ${widget.screwQty.toInt()} = ₱${(widget.screwQty * 150).toStringAsFixed(2)}',
+                          ),
+                        ],
+                      ),
+                    const SizedBox(height: 8),
+                    if (widget.tapeQty > 0)
+                      Row(
+                        children: [
+                          const Text('📏', style: TextStyle(fontSize: 22)),
+                          const SizedBox(width: 12),
+                          const Text('Measuring Tape'),
+                          const SizedBox(width: 8),
+                          Text(
+                            'x ${widget.tapeQty.toInt()} = ₱${(widget.tapeQty * 120).toStringAsFixed(2)}',
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Text('Subtotal:'),
+                        const SizedBox(width: 8),
+                        Text('₱${widget.subtotal.toStringAsFixed(2)}'),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Text('Delivery Fee:'),
+                        const SizedBox(width: 8),
+                        Text('₱${widget.deliveryFee.toStringAsFixed(2)}'),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Text('VAT (10%):'),
+                        const SizedBox(width: 8),
+                        Text('₱${widget.vat.toStringAsFixed(2)}'),
+                      ],
+                    ),
+
+                    Row(
+                      children: [
+                        const Text(
+                          'TOTAL:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '₱${widget.total.toStringAsFixed(2)}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const Spacer(),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  'Go Back',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
